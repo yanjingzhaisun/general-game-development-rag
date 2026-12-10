@@ -8,7 +8,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from .coverage import coverage
+from .coverage import coverage, sources_coverage
 from .documents import MemoryError, digest, project_path
 from .embeddings import (
     DEFAULT_CONFIG,
@@ -103,6 +103,35 @@ def write_report(root: Path, result: dict) -> str:
     return relative
 
 
+def render_coverage(report: dict, fmt: str) -> str:
+    if fmt == "json":
+        return json.dumps(report, ensure_ascii=False, indent=2)
+    if report["mode"] == "sources":
+        first_line = (
+            f"{report['status']} {report['base'] or 'null'} -> {report['target']} "
+            f"changed={json.dumps(report['changed'])} claimed={json.dumps(report['claimed'])}"
+        )
+        lines = [first_line]
+        if report["reason"] is not None:
+            lines[0] += f" reason={report['reason']}"
+        for finding in report["findings"]:
+            old, new, candidates = (
+                json.dumps(finding[key], ensure_ascii=False) for key in ("old", "new", "candidates")
+            )
+            lines.append(
+                f"{finding['kind']} {finding['doc']}: {old} -> {new}; candidates={candidates}"
+            )
+    else:
+        covered = sum(item["covered"] for item in report["files"])
+        lines = [
+            f"{'clear' if report['ok'] else 'warn'} {report['mode']} covered={covered}/{len(report['files'])}"
+        ]
+        for item in report["files"]:
+            path = json.dumps(item["path"], ensure_ascii=False)
+            lines.append(f"{'covered' if item['covered'] else 'uncovered'} {path} {item['sha256']}")
+    return "\n".join([*lines, report["scope"]])
+
+
 def main(argv: list[str] | None = None) -> int:
     # JSON is a UTF-8 protocol, including redirected Windows console output.
     for stream in (sys.stdout, sys.stderr):
@@ -150,8 +179,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     fingerprint.add_argument("paths", nargs="+")
     cover = commands.add_parser(
-        "coverage", help="Check change records against staged code or a commit range"
+        "coverage", help="Check change records or warn about source bindings in two Git trees"
     )
+    cover.add_argument("--mode", choices=["records", "sources"], default="records")
+    cover.add_argument(
+        "--warn-only", action="store_true", help="Do not fail on findings; sources always warn"
+    )
+    cover.add_argument("--format", choices=["json", "text"], default="json")
     selection = cover.add_mutually_exclusive_group()
     selection.add_argument("--staged", action="store_true", help="Default; uses only staged blobs")
     selection.add_argument("--base", help="Compare a commit/ref with HEAD")
@@ -213,8 +247,13 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "hash":
             result = {path: digest(project_path(root, path).read_bytes()) for path in args.paths}
         else:
-            result = coverage(root, args.base)
-            exit_code = 0 if result["ok"] else 1
+            if args.mode == "sources":
+                result = sources_coverage(root, args.base)
+            else:
+                result = coverage(root, args.base)
+                exit_code = 0 if result["ok"] or args.warn_only else 1
+            print(render_coverage(result, args.format))
+            return exit_code
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return exit_code
     except (MemoryError, OSError, UnicodeError, sqlite3.Error) as exc:

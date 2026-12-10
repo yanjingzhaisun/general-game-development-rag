@@ -39,7 +39,7 @@ unconfigured/disabled 产生明确的关键词模式说明；已配置服务出�
 kind: functional
 sources:
 - path: ForAI/rag/src/general_game_development_rag/cli.py
-  sha256: 9903401e0801aa764734ca7fbdc73396661d86b1bcc9776d6eb28bebb3bad3d5
+  sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
 - path: ForAI/rag/src/general_game_development_rag/embeddings.py
   sha256: 6e168e898536b8d092595e45acc71e11febdce6383c81843bdb1a9413c52bc94
 - path: ForAI/rag/src/general_game_development_rag/graph.py
@@ -47,7 +47,7 @@ sources:
 - path: ForAI/rag/src/general_game_development_rag/readers.py
   sha256: 3837ecb01aaf766ee9e008c7a824fe26637f5d75127487fb1b5868b0bf768ae3
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/cli.py
-  sha256: 9903401e0801aa764734ca7fbdc73396661d86b1bcc9776d6eb28bebb3bad3d5
+  sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/embeddings.py
   sha256: 6e168e898536b8d092595e45acc71e11febdce6383c81843bdb1a9413c52bc94
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/graph.py
@@ -57,7 +57,7 @@ sources:
 - path: skills/project-code-memory/scripts/bootstrap.py
   sha256: 4fd49e5ff0a052e6bec0fc742794f89e35797e311c37f657e9c5dda3873d3c6a
 - path: src/general_game_development_rag/cli.py
-  sha256: 9903401e0801aa764734ca7fbdc73396661d86b1bcc9776d6eb28bebb3bad3d5
+  sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
 - path: src/general_game_development_rag/embeddings.py
   sha256: 6e168e898536b8d092595e45acc71e11febdce6383c81843bdb1a9413c52bc94
 - path: src/general_game_development_rag/graph.py

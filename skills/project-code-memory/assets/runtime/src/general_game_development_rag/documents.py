@@ -43,6 +43,13 @@ class Document:
         return self.meta["id"]
 
 
+def validate_memory_schema(meta: dict, path: str) -> None:
+    """Check schemas for the two-tree reader without changing legacy parse behavior."""
+    version = meta.get("memory_schema", 1)
+    if type(version) is not int or version != 1:
+        raise MemoryError(f"{path}: memory_schema must be the integer 1")
+
+
 def parse_document(path: str, text: str) -> Document:
     match = re.match(r"\A\ufeff?---\r?\n(.*?)\r?\n---(?:\r?\n|$)", text, re.DOTALL)
     if not match:
