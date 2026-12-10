@@ -25,7 +25,7 @@ summary: 记录 v0.2.0 的 embedding 管线、安装配置提示和本地文件�
 kind: change
 covers:
 - path: ForAI/rag/src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: ForAI/rag/src/general_game_development_rag/cli.py
   sha256: 9903401e0801aa764734ca7fbdc73396661d86b1bcc9776d6eb28bebb3bad3d5
@@ -40,7 +40,7 @@ covers:
   sha256: 102b7dbcd139e657cc4e1f05f8b7c18194b2625733fde6883d044d2fe47898f3
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/cli.py
   sha256: 9903401e0801aa764734ca7fbdc73396661d86b1bcc9776d6eb28bebb3bad3d5
@@ -58,7 +58,7 @@ covers:
   sha256: 4fd49e5ff0a052e6bec0fc742794f89e35797e311c37f657e9c5dda3873d3c6a
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: src/general_game_development_rag/cli.py
   sha256: 9903401e0801aa764734ca7fbdc73396661d86b1bcc9776d6eb28bebb3bad3d5
@@ -79,9 +79,9 @@ covers:
   sha256: 97838b82938d3b0b27acdea1ee377d008795484b51b998e84cd56f8157211ec6
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: tools/build_skill_runtime.py
-  sha256: 9f35fdeb70a57c115a9f6cc9eea253a2e30ee3b5512612fd1fbe2d037fc08ddd
+  sha256: 9b1f6d6bc006055fe66b9f63542572347e882a942fef315ced3a2e714f2ce66b
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 - path: tools/install_project.py
-  sha256: 5de1277ee28b246afb8ff2ec1db4cd917172d17c916839b44c060002bb8d63aa
+  sha256: fb7f5f1ac3769b97d581a0d62307406428c1ec1f9ece9f7ea64268b845a7bccd
   reason: 增加或同步 embedding 配置、语义检索、安装提示与相应验证；详见 ForAI/modules/embeddings.md。
 ```

@@ -56,13 +56,13 @@ sources:
 - path: .github/workflows/ci.yml
   sha256: 9bc690b5de8736fff1b9407ad5eb52fb795f56ab517c6a01d9db2cab503662c9
 - path: ForAI/rag/pyproject.toml
-  sha256: cb7b32392e3714d53e315f59aa41e666ab203815233cf8c807d19334e7129cdb
+  sha256: 2557d842141d8fde567cf3a407991c54e5ef3b0f8a5d1639e819ad4a9eb6081a
 - path: ForAI/rag/uv.lock
-  sha256: 2b0a1af60cf5f43da9706f596cd372a15c762c25fd10b1a10aff2f0015e55778
+  sha256: 3c143cde5f3f1e0521652e22e5079c049b794f951783241f03e3b11abc1b5c20
 - path: ForAI/rag/manage.py
   sha256: b790a235e2feade1e8c2c41a227a5bb6e14241f3cc820359813b16c2d67381bc
 - path: ForAI/rag/src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
 - path: ForAI/rag/src/general_game_development_rag/cli.py
   sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
 - path: ForAI/rag/src/general_game_development_rag/coverage.py
@@ -78,7 +78,7 @@ sources:
 - path: skills/project-code-memory/assets/runtime/manage.py
   sha256: b790a235e2feade1e8c2c41a227a5bb6e14241f3cc820359813b16c2d67381bc
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/cli.py
   sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/coverage.py
@@ -94,7 +94,7 @@ sources:
 - path: skills/project-code-memory/scripts/bootstrap.py
   sha256: 4fd49e5ff0a052e6bec0fc742794f89e35797e311c37f657e9c5dda3873d3c6a
 - path: src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
 - path: src/general_game_development_rag/cli.py
   sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
 - path: src/general_game_development_rag/coverage.py
@@ -116,13 +116,13 @@ sources:
 - path: tests/test_coverage_sources.py
   sha256: 2bc41d76ba2fa28968069700720359fccb380d2b9fe3582cbb76a5f34bba52eb
 - path: tools/build_skill_runtime.py
-  sha256: 9f35fdeb70a57c115a9f6cc9eea253a2e30ee3b5512612fd1fbe2d037fc08ddd
+  sha256: 9b1f6d6bc006055fe66b9f63542572347e882a942fef315ced3a2e714f2ce66b
 - path: pyproject.toml
-  sha256: f65b6629daf24e21f470097e37eb60b2f306301d636bddc3b53815a9b92b5b74
+  sha256: c62f35ebd11abef36df2ad66bc14cb2a04dcad2dc41771acf7751a53526a98b7
 - path: uv.lock
-  sha256: 4792801a7dd9100ce98f4a1e94a77f43b7e076ab88778238b6f80c64204f3317
+  sha256: cb38a49b243b55618a5eecb61438cff6f49c7da9db2710de07ecb1330be64efa
 - path: skills/project-code-memory/assets/runtime/pyproject.toml
-  sha256: cb7b32392e3714d53e315f59aa41e666ab203815233cf8c807d19334e7129cdb
+  sha256: 2557d842141d8fde567cf3a407991c54e5ef3b0f8a5d1639e819ad4a9eb6081a
 - path: tools/install_project.py
-  sha256: 5de1277ee28b246afb8ff2ec1db4cd917172d17c916839b44c060002bb8d63aa
+  sha256: fb7f5f1ac3769b97d581a0d62307406428c1ec1f9ece9f7ea64268b845a7bccd
 ```

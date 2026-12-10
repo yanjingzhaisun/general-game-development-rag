@@ -32,7 +32,7 @@ covers:
   sha256: b790a235e2feade1e8c2c41a227a5bb6e14241f3cc820359813b16c2d67381bc
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: ForAI/rag/src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: ForAI/rag/src/general_game_development_rag/cli.py
   sha256: e7e651f93d1feaceeb9151f4cf34ac8098e004e643c2595cf01b52c65ebd8797
@@ -50,7 +50,7 @@ covers:
   sha256: b790a235e2feade1e8c2c41a227a5bb6e14241f3cc820359813b16c2d67381bc
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/cli.py
   sha256: e7e651f93d1feaceeb9151f4cf34ac8098e004e643c2595cf01b52c65ebd8797
@@ -68,7 +68,7 @@ covers:
   sha256: 9cd08aeff5cf2ed8ff9d909cfafca208858a1d5736e2347296d0419f8375f6d1
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: src/general_game_development_rag/__init__.py
-  sha256: bada5705d1954b4853bec7818d8aa9d7d36bb9101554fed46bcd51da4ecc34c3
+  sha256: 7c5152ddf28b5a954028fe044fb9beb8ad881ec41b58dd40abec10f1f77729c3
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: src/general_game_development_rag/cli.py
   sha256: e7e651f93d1feaceeb9151f4cf34ac8098e004e643c2595cf01b52c65ebd8797
@@ -89,9 +89,9 @@ covers:
   sha256: eea3a0b814f5352b8dd1157d0765211e99c41c0dac92ad03b49ed80a1110090c
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: tools/build_skill_runtime.py
-  sha256: 9f35fdeb70a57c115a9f6cc9eea253a2e30ee3b5512612fd1fbe2d037fc08ddd
+  sha256: 9b1f6d6bc006055fe66b9f63542572347e882a942fef315ced3a2e714f2ce66b
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 - path: tools/install_project.py
-  sha256: 5de1277ee28b246afb8ff2ec1db4cd917172d17c916839b44c060002bb8d63aa
+  sha256: fb7f5f1ac3769b97d581a0d62307406428c1ec1f9ece9f7ea64268b845a7bccd
   reason: 初始化项目自有图记忆运行器、安装管线、skill 分发和行为验证；见 ForAI/modules/runtime.md。
 ```
