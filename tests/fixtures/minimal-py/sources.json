@@ -1,0 +1,21 @@
+{
+  "mode": "sources",
+  "comparison": "committed_range",
+  "base": "fe724153287d9f990691abd0607b183f1ffd7749",
+  "target": "47b9082ac558d69d756fe66fc87241d93f8d69cc",
+  "status": "warn",
+  "ok": false,
+  "scope": "只查两棵 Git 树的精确 sources、文档同改及解绑；不查未声明依赖、未认领新增、指纹、正文正确性或复核质量；未检查未暂存内容。",
+  "reason": null,
+  "changed": 1,
+  "claimed": 1,
+  "findings": [
+    {
+      "kind": "review",
+      "doc": "d",
+      "old": "a.py",
+      "new": "a.py",
+      "candidates": []
+    }
+  ]
+}

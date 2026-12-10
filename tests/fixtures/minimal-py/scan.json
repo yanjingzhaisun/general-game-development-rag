@@ -1,0 +1,20 @@
+{
+  "snapshot": "1a5e9410c4417982cb393dbed57155839eda94472c846604a2845adbbc4ab74d",
+  "documents": 1,
+  "nodes": 3,
+  "edges": 3,
+  "issues": [
+    {
+      "id": "1f623651855b7834d05b",
+      "kind": "needs_review",
+      "objects": [
+        "doc:d",
+        "code:a.py"
+      ],
+      "message": "代码指纹与上次核验不一致；尚不能判定功能发生变化",
+      "action": "read_code_then_update_doc",
+      "expected": null,
+      "observed": "3da6c4b355804b265ecef19dfe5945fe2790a8cc38dc9d0547fb1634c94cbbe7"
+    }
+  ]
+}

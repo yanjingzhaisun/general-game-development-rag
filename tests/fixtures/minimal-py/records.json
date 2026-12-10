@@ -1,0 +1,13 @@
+{
+  "mode": "committed_range",
+  "files": [
+    {
+      "path": "a.py",
+      "sha256": "3da6c4b355804b265ecef19dfe5945fe2790a8cc38dc9d0547fb1634c94cbbe7",
+      "covered": false,
+      "records": []
+    }
+  ],
+  "ok": false,
+  "scope": "Known code suffixes; verifies coverage records, not semantic correctness. See coverage.py CODE_SUFFIXES."
+}
