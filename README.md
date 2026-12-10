@@ -72,10 +72,10 @@ ggrag [--root PROJECT] sync
 ggrag [--root PROJECT] embedding status|configure|doctor
 ggrag [--root PROJECT] query TEXT [--limit 5] [--hops 2] [--max-nodes 40] [--keyword-only]
 ggrag [--root PROJECT] scan [--write-report] [--fail-on-issues]
-ggrag [--root PROJECT] coverage [--staged | --base REF]
+ggrag [--root PROJECT] coverage [--mode records|sources] [--staged | --base REF] [--warn-only] [--format json|text]
 ```
 
-所有输出为 JSON。退出码：0 成功；1 覆盖失败或严格扫描发现问题；2 输入或运行错误。
+所有输出为 JSON（`--format text` 另有人读版本）。退出码：0 成功；1 覆盖失败或严格扫描发现问题；2 输入或运行错误。`coverage --mode sources` 只完成观测，恒为 0。
 文档结构见 [数据约定](skills/project-code-memory/references/document-contract.md)，
 实现与设计入口见 [ForAI/index.md](ForAI/index.md)。
 
@@ -97,7 +97,7 @@ uv build
 ```
 
 变更需要同步 ForAI 功能文档与变更记录。哈希确认前先阅读代码；不能为消除警告
-盲目刷新。覆盖检查当前只枚举内置代码后缀，配置和资产变更另行人工审查。
+盲目刷新。`records` 覆盖检查只枚举内置代码后缀，配置和资产变更另行人工审查；`sources` 复核只看文档显式声明的路径、不按后缀过滤，且永远只警。
 钩子、远程仓库、定时器不由初始化命令自动创建。
 
 本分发仓库的 GitHub CI 在 push、PR 和每周一 UTC 01:00 运行 Windows/Linux

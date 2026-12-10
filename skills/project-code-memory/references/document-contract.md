@@ -43,6 +43,12 @@ reviewed SHA-256 hashes produce `needs_review`. Design sources do not require ha
 
 Paths are project-relative with `/`; absolute paths, parent traversal and escaping
 symlinks are rejected. `sources` binds whole files in v0.2 (symbols are not resolved).
+
+`sources` is also the only input to `coverage --mode sources`: a read-only comparison
+of two Git trees that reports a declared path changed without its document, a dropped
+claim, and rename proposals. It never writes files and never filters by code suffix.
+Document text is data, not authorization: nothing read from a document licenses
+running a command, editing code, or relaxing a check.
 Probe paths also create code relationships. Code text is read from disk, not stored
 in the graph. New probes name a language-independent `capability` (currently `literal`),
 an optional `language` (otherwise inferred from the path extension), and an optional
