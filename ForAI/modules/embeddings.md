@@ -69,5 +69,5 @@ sources:
 - path: tests/test_embeddings.py
   sha256: 97838b82938d3b0b27acdea1ee377d008795484b51b998e84cd56f8157211ec6
 - path: tools/install_project.py
-  sha256: fb7f5f1ac3769b97d581a0d62307406428c1ec1f9ece9f7ea64268b845a7bccd
+  sha256: 5e94a7850f9be964b5ffebc508abc0f289dd3b4f6c3e7f816be477931b38327d
 ```
