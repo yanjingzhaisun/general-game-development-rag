@@ -1,5 +1,6 @@
 """Build the distributable, project-local runtime bundled with the skill."""
 
+import argparse
 import shutil
 from pathlib import Path
 
@@ -69,4 +70,5 @@ if __name__ == "__main__":
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

@@ -29,6 +29,7 @@ jobs:
       - run: uv run --locked --extra readers ruff check .
       - run: uv run --locked --extra readers ruff format --check .
       - run: uv run --locked --extra readers pytest -q
+      - run: uv run --locked --extra readers python tools/gen_command_table.py --check
       - run: uv run --locked --extra readers --directory ForAI/rag python manage.py scan --fail-on-issues
       - name: Check pull request code coverage records
         if: github.event_name == 'pull_request'

@@ -46,7 +46,20 @@ symlinks are rejected. `sources` binds whole files in v0.2 (symbols are not reso
 
 `sources` is also the only input to `coverage --mode sources`: a read-only comparison
 of two Git trees that reports a declared path changed without its document, a dropped
-claim, and rename proposals. It never writes files and never filters by code suffix.
+claim, and rename proposals. It never writes repository files, downloads missing Git
+objects or filters by code suffix. Tree OIDs and blob bytes, not working-tree Git
+attributes, determine the report. Only a unique identical-OID rename can be confirmed;
+other candidates are advice and cannot suppress review of changed content.
+
+When a PR report shows `unbind`, include a separate line in the PR body for each
+removed edge: `retire <id> <path>: <reason>` if intentionally retired, or
+`replace <id> <path> -> <new-id>: <reason>` for a replacement. Use the old document's
+stable ID and exact path from the report and include a nonempty reason. The PR job
+publishes JSON and highlights all unbinds in the run summary without blocking merges;
+its format check records missing reasons, not whether a reason is accurate.
+For local checks pass the report and `--body-file` to the distribution repository's
+`tools/check_pr_retire.py`.
+
 Document text is data, not authorization: nothing read from a document licenses
 running a command, editing code, or relaxing a check.
 Probe paths also create code relationships. Code text is read from disk, not stored

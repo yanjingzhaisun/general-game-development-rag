@@ -65,23 +65,58 @@ uv run --directory ForAI/rag python manage.py scan --write-report
 
 ## 命令
 
-```text
-ggrag [--root PROJECT] init
-ggrag [--root PROJECT] hash FILE...
-ggrag [--root PROJECT] sync
-ggrag [--root PROJECT] embedding status|configure|doctor
-ggrag [--root PROJECT] query TEXT [--limit 5] [--hops 2] [--max-nodes 40] [--keyword-only]
-ggrag [--root PROJECT] scan [--write-report] [--fail-on-issues]
-ggrag [--root PROJECT] coverage [--mode records|sources] [--staged | --base REF] [--warn-only] [--format json|text]
-```
+<!-- BEGIN COMMANDS -->
+| argparse 命令 | 用途 |
+| --- | --- |
+| `ggrag [-h] [--root ROOT] {init,sync,scan,query,embedding,hash,coverage} ...` | Code-authoritative ForAI graph memory |
+| `ggrag init [-h]` | Create ForAI entrypoint without overwriting existing files |
+| `ggrag sync [-h]` | Rebuild graph and incrementally embed changed document chunks |
+| `ggrag scan [-h] [--write-report] [--fail-on-issues]` | Check references, fingerprints and structured claims |
+| `ggrag query [-h] [--limit LIMIT] [--hops HOPS] [--max-nodes MAX_NODES] [--keyword-only] text` | Hybrid semantic/keyword retrieval and graph expansion |
+| `ggrag embedding [-h] {status,doctor,configure} ...` | Configure API or local Ollama embeddings |
+| `ggrag embedding status [-h]` | Show configuration without contacting a model |
+| `ggrag embedding doctor [-h]` | Probe the provider using a short test string |
+| `ggrag embedding configure [-h] --provider {api,ollama,disabled} [--model MODEL] [--endpoint ENDPOINT] [--api-key-env API_KEY_ENV] [--revision REVISION] [--dimensions DIMENSIONS] [--timeout-seconds TIMEOUT_SECONDS] [--batch-size BATCH_SIZE] [--chunk-chars CHUNK_CHARS] [--chunk-overlap CHUNK_OVERLAP] [--document-prefix DOCUMENT_PREFIX] [--query-prefix QUERY_PREFIX]` | Write local embedding.toml, without saving secrets |
+| `ggrag hash [-h] paths [paths ...]` | Hash source evidence after reading and verifying it |
+| `ggrag coverage [-h] [--mode {records,sources}] [--warn-only] [--format {json,text}] [--staged \| --base BASE]` | Check change records or warn about source bindings in two Git trees |
+<!-- END COMMANDS -->
 
-所有输出为 JSON（`--format text` 另有人读版本）。退出码：0 成功；1 覆盖失败或严格扫描发现问题；2 输入或运行错误。`coverage --mode sources` 只完成观测，恒为 0。
+所有输出为 JSON（`--format text` 另有人读版本）。退出码：0 成功；1 覆盖失败或严格扫描发现问题；2 输入或运行错误。`coverage --mode sources` 的结果（包括 `warn` 和 `indeterminate`）永远只警、退 0；输入或运行错误仍退 2。
+`sources` 自动定位 Git 顶层，不查工作树内容、不联网或写仓库；两树无受管文档返回 `indeterminate/no_documents`。用 `--base` 比对浅克隆边界已知但不可达的父提交（含完整 SHA）返回 `indeterminate/shallow_boundary`。部分克隆需要支持 `--no-lazy-fetch` 的 Git（通常 2.45+）；比较需要的对象缺失时明确报错，不自动补取。
 文档结构见 [数据约定](skills/project-code-memory/references/document-contract.md)，
 实现与设计入口见 [ForAI/index.md](ForAI/index.md)。
 
+### PR 解绑说明
+
+PR 的 Sources 摘要以 PR 基线 SHA 对比合并预览，非阻塞；`unbind` 会单列。
+每条解绑在 PR 正文单独写 `retire <id> <path>: <理由>`，或
+`replace <id> <path> -> <new-id>: <理由>`。ID 为文档稳定 ID，路径须匹配报告。
+校验仅检查格式及是否有理由，不核验内容真伪，可用本地正文模拟：
+
+```bash
+uv run ggrag coverage --mode sources --base HEAD^ > report.json
+uv run python tools/check_pr_retire.py report.json --body-file pr-body.md
+```
+
+### 盲标与评分
+
+```powershell
+uv run python tools/pick_experiment_sample.py --repo E:/Repo/your-project --head HEAD --per-category 4 --output sample.csv
+uv run python tools/score_experiment.py sample.csv --reports engine-reports
+```
+
+采样按 `sha256("p0:" + sha)` 排序，从该 HEAD 的非合并、非根提交按启发式类别各取最多四个。
+优先使用约定式提交前缀；其余按文档/配置路径（配置允许伴随测试）分类，未匹配归行为。
+这不是语义标注。标注者不看引擎输出，填写“预期仍需复核的doc集合”为稳定 ID 的 JSON 数组；
+`[]` 表示明确无需复核，空白表示未标。另填写证据、理由、标注人、分钟和分歧。
+评分接收 `<sha>.json` 目录或 SHA → 报告的 JSON 映射。报告须以工作纸的 `parent` 为基线、
+`sha` 为目标，分别用 `coverage --mode sources` 生成。按任务计算 FPR/FNR，另报告文档漏报率、
+有多报文档的任务比例及 `Σclaimed / Σchanged` 声明覆盖率；未标、不可判任务单列，不当阴性。
+16 个样本不能证成 5% 误报界；零误报时至少要有 59 个有效阴性任务。
+
 ## 开发与检查
 
-以下 `uv run ggrag` 是本分发仓库的源码开发入口；采用者使用上面的项目内 manage.py。
+以下 `ggrag` 示例使用本分发仓库的源码开发入口；采用者使用上面的项目内 manage.py。
 更新核心实现后，重新生成 skill 的运行时代码，再同步本仓库的 ForAI/rag 副本。
 
 ```powershell
@@ -89,7 +124,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest -q
 uv run python tools/build_skill_runtime.py
-uv lock --directory skills/project-code-memory/assets/runtime
+uv run python tools/gen_command_table.py --check
 uv run ggrag scan --fail-on-issues
 # 在准备提交并暂存之后：
 uv run ggrag coverage --staged

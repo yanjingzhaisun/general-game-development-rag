@@ -21,7 +21,7 @@ summary: 描述 API 和 Ollama embedding 配置、向量缓存、混合召回及
 
 API provider 使用 OpenAI-compatible POST 格式，按响应 index 恢复输入顺序；Ollama 使用 /api/embed，禁用截断且只连接 loopback。API 密钥在请求时从指定环境变量读取，不写入配置或错误信息。HTTP 错误不回显服务响应，拒绝重定向。
 
-安装器及 init 返回明确的 setup_required 和用户提示。agent 应询问用户使用 API、本地模型或暂缓。doctor 只发送连接测试文本，检查服务与向量维度；不证明模型检索质量。安装不自动下载权重，不选择付费 API。
+安装器及 init 返回明确的 setup_required 和用户提示。agent 应询问用户使用 API、本地模型或暂缓。`embedding status/configure/doctor` 与 README 命令用法共享一个 argparse 定义。doctor 只发送连接测试文本，检查服务与向量维度；不证明模型检索质量。安装不自动下载权重，不选择付费 API。
 
 向量化对象是导航、功能和设计文档的摘要、关键词与正文，移除 frontmatter 和 rag 机器块。代码节点、变更流水、生成报告和原始代码文件不送入 embedding；正文已有代码片段仍属于文档输入。
 
@@ -39,7 +39,7 @@ unconfigured/disabled 产生明确的关键词模式说明；已配置服务出�
 kind: functional
 sources:
 - path: ForAI/rag/src/general_game_development_rag/cli.py
-  sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
+  sha256: cf9f8d2af9cc331e02c862574a696f3b716c653c08668ec88af6702e09bafe94
 - path: ForAI/rag/src/general_game_development_rag/embeddings.py
   sha256: 6e168e898536b8d092595e45acc71e11febdce6383c81843bdb1a9413c52bc94
 - path: ForAI/rag/src/general_game_development_rag/graph.py
@@ -47,7 +47,7 @@ sources:
 - path: ForAI/rag/src/general_game_development_rag/readers.py
   sha256: 3837ecb01aaf766ee9e008c7a824fe26637f5d75127487fb1b5868b0bf768ae3
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/cli.py
-  sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
+  sha256: cf9f8d2af9cc331e02c862574a696f3b716c653c08668ec88af6702e09bafe94
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/embeddings.py
   sha256: 6e168e898536b8d092595e45acc71e11febdce6383c81843bdb1a9413c52bc94
 - path: skills/project-code-memory/assets/runtime/src/general_game_development_rag/graph.py
@@ -57,7 +57,7 @@ sources:
 - path: skills/project-code-memory/scripts/bootstrap.py
   sha256: 4fd49e5ff0a052e6bec0fc742794f89e35797e311c37f657e9c5dda3873d3c6a
 - path: src/general_game_development_rag/cli.py
-  sha256: 87ea45ddea937a0ffadf692547fe0a9fa8f92e32c2fbc3640045d8f2b7db399e
+  sha256: cf9f8d2af9cc331e02c862574a696f3b716c653c08668ec88af6702e09bafe94
 - path: src/general_game_development_rag/embeddings.py
   sha256: 6e168e898536b8d092595e45acc71e11febdce6383c81843bdb1a9413c52bc94
 - path: src/general_game_development_rag/graph.py

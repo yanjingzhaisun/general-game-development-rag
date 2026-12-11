@@ -288,3 +288,170 @@ def test_golden(golden_repo, kind, args, exit_code):
         assert result.stdout.replace(b"\r\n", b"\n") == expected.replace(b"\r\n", b"\n")
         assert run(golden_repo, *args, "--mode", "records", exit_code=1).stdout == result.stdout
         assert run(golden_repo, *args, "--warn-only").stdout == result.stdout
+
+
+def commit(root, message):
+    git(root, "add", "-A")
+    git(root, "commit", "-m", message)
+
+
+def trace_starts(trace):
+    return [
+        event["argv"]
+        for line in trace.read_text(encoding="utf-8").splitlines()
+        if (event := json.loads(line))["event"] == "start"
+    ]
+
+
+def test_staged_ignores_intent_to_add_even_on_unborn_branch(tmp_path):
+    git(tmp_path, "init", "--template=")
+    put(tmp_path, DOC, document())
+    put(tmp_path, "A.kt", "not staged\n")
+    git(tmp_path, "add", DOC)
+    git(tmp_path, "add", "-N", "A.kt")
+    objects = tmp_path / ".git/objects"
+    before = sorted(objects.rglob("*"))
+    report = sources(tmp_path)
+    assert sorted(objects.rglob("*")) == before
+    assert (report["status"], report["changed"], report["claimed"]) == ("clear", 1, 0)
+
+
+def test_hardening_worktree_attributes_cannot_flip_report(tmp_path):
+    repo = seed(tmp_path, "A.txt", "minimal-py")
+    old = b"alpha statement\nbeta statement\ngamma statement\ndelta statement\n"
+    (repo / "A.txt").write_bytes(old)
+    put(repo, ".gitattributes", "*.txt -text diff\n")
+    commit(repo, "baseline with text comparison")
+    git(repo, "mv", "A.txt", "B.txt")
+    (repo / "C.txt").write_bytes(old.replace(b"\n", b"\r\n"))
+    put(repo, DOC, document("B.txt"))
+    commit(repo, "follow exact rename, with a second similar destination")
+    before = sources(repo, "--base", "HEAD^")
+    assert before["status"] == "warn"
+    put(repo, ".gitattributes", "*.txt -text -diff\n")
+    assert git(repo, "status", "--porcelain") == "M .gitattributes"
+    after = sources(repo, "--base", "HEAD^")
+    assert before == after, (before["status"], after["status"])
+
+
+def test_hardening_promisor_never_fetches_missing_blob(tmp_path, monkeypatch):
+    full = tmp_path / "full"
+    full.mkdir()
+    seed(full)
+    put(full, "A.kt", "val versionCode = 37\n")
+    commit(full, "fixture update")
+    git(full, "config", "uploadpack.allowFilter", "true")
+    git(full, "config", "uploadpack.allowAnySHA1InWant", "true")
+    clone = tmp_path / "partial"
+    git(full, "clone", "--filter=blob:none", "--no-checkout", full.as_uri(), str(clone))
+    trace = tmp_path / "promisor-trace.jsonl"
+    monkeypatch.setenv("GIT_TRACE2_EVENT", str(trace))
+    objects = clone / ".git/objects"
+
+    def snapshot():
+        return {
+            path.relative_to(objects): path.read_bytes()
+            for path in objects.rglob("*")
+            if path.is_file()
+        }
+
+    before = snapshot()
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "general_game_development_rag.cli",
+            "--root",
+            str(clone),
+            "coverage",
+            "--mode",
+            "sources",
+            "--base",
+            "HEAD^",
+        ],
+        capture_output=True,
+        check=False,
+    )
+    assert snapshot() == before, "sources wrote to the partial clone object database"
+    assert not any("fetch" in argv for argv in trace_starts(trace))
+    assert result.returncode == 2
+    assert "lazy fetch" in json.loads(result.stderr)["error"]
+
+
+def test_hardening_rename_git_call_budget(repo, tmp_path, monkeypatch):
+    names = [f"old-{i}.txt" for i in range(10)]
+    edges = "sources:\n" + "".join(f" - path: {name}\n" for name in names)
+    put(repo, DOC, document(None).replace("kind: functional\n", "kind: functional\n" + edges))
+    for i, path in enumerate(names):
+        put(repo, path, f"owned {i}\n" * 10)
+    commit(repo, "ten declared sources")
+    for i, path in enumerate(names):
+        git(repo, "mv", path, f"moved-{i}.txt")
+        put(repo, f"unrelated-{i}.txt", f"unrelated {i}\n" * 100)
+    git(repo, "add", "-A")
+    trace = tmp_path / "budget-trace.jsonl"
+    monkeypatch.setenv("GIT_TRACE2_EVENT", str(trace))
+    report = sources(repo, "--staged")
+    assert (report["changed"], report["claimed"]) == (20, 10)
+    assert len(report["findings"]) == 10
+    assert all(item["kind"] == "rename" and item["new"] for item in report["findings"])
+    calls = trace_starts(trace)
+    pairwise = sum(
+        "-M50%" in argv and sum(arg.startswith(":(literal)") for arg in argv) == 2 for argv in calls
+    )
+    print(f"Git invocations: total={len(calls)}, pairwise={pairwise}")
+    assert len(calls) <= 3 * len(names)
+
+
+def test_hardening_subdirectory_and_missing_documents(repo, tmp_path):
+    put(repo, "A.kt", "val versionCode = 37\n")
+    git(repo, "add", "A.kt")
+    nested = repo / "nested"
+    nested.mkdir()
+    result = subprocess.run(
+        [sys.executable, "-m", "general_game_development_rag.cli", "coverage", "--mode", "sources"],
+        cwd=nested,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert json.loads(result.stdout) == sources(repo)
+    empty = tmp_path / "no-docs"
+    empty.mkdir()
+    git(empty, "init", "--template=")
+    put(empty, "unclaimed.txt", "A real staged change, but no documents.\n")
+    git(empty, "add", "-A")
+    report = sources(empty)
+    assert (report["status"], report["reason"], report["ok"]) == (
+        "indeterminate",
+        "no_documents",
+        None,
+    )
+
+
+def test_hardening_shallow_missing_parent_by_sha(tmp_path):
+    repo = tmp_path / "full"
+    repo.mkdir()
+    seed(repo)
+    parent = git(repo, "rev-parse", "HEAD")
+    put(repo, "A.kt", "val versionCode = 37\n")
+    commit(repo, "fixture update")
+    clone = tmp_path / "shallow"
+    git(repo, "clone", "--depth", "1", repo.as_uri(), str(clone))
+    assert sources(clone, "--base", parent) == sources(clone, "--base", "HEAD^")
+    run(clone, "coverage", "--mode", "sources", "--base", "1" * len(parent), exit_code=2)
+
+
+def test_hardening_r100_different_oids_is_candidate_and_review(tmp_path):
+    repo = seed(tmp_path, "A.txt", "minimal-py")
+    put(repo, "A.txt", "alpha\nbeta\ngamma\ndelta\n")
+    commit(repo, "fixture baseline with four lines")
+    git(repo, "mv", "A.txt", "B.txt")
+    put(repo, "B.txt", "delta\ngamma\nbeta\nalpha\n")
+    git(repo, "add", "B.txt")
+    assert git(repo, "diff", "--cached", "--name-status", "-M50%") == "R100\tA.txt\tB.txt"
+    assert git(repo, "rev-parse", "HEAD:A.txt") != git(repo, "rev-parse", ":B.txt")
+    assert sources(repo)["findings"] == [
+        finding("rename", "A.txt", candidates=["B.txt"]),
+        finding("review", "A.txt"),
+    ]

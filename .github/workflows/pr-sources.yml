@@ -1,0 +1,33 @@
+name: Advisory PR sources coverage
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  sources-summary:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: '0.12.23'
+      - name: Publish sources coverage and check unbind rationale
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/forai-pr-sources.json"
+          if uv run --locked --extra readers ggrag coverage --mode sources --base "$BASE_SHA" > "$report"; then
+            uv run --locked --extra readers python tools/check_pr_retire.py "$report"
+          else
+            echo '::warning::ForAI sources coverage could not produce a report; see step log.'
+            printf '## ForAI sources coverage\n\n⚠️ Report unavailable; see the step log.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi

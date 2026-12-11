@@ -132,13 +132,15 @@ def render_coverage(report: dict, fmt: str) -> str:
     return "\n".join([*lines, report["scope"]])
 
 
-def main(argv: list[str] | None = None) -> int:
-    # JSON is a UTF-8 protocol, including redirected Windows console output.
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="Code-authoritative ForAI graph memory")
-    parser.add_argument("--root", type=Path, default=Path.cwd(), help="Target project root")
+def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
+    """Build the shared CLI and documentation command tree without running it."""
+    parser = argparse.ArgumentParser(prog=prog, description="Code-authoritative ForAI graph memory")
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=Path.cwd(),
+        help="Target project root (sources finds the Git top level)",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="Create ForAI entrypoint without overwriting existing files")
     commands.add_parser(
@@ -189,7 +191,15 @@ def main(argv: list[str] | None = None) -> int:
     selection = cover.add_mutually_exclusive_group()
     selection.add_argument("--staged", action="store_true", help="Default; uses only staged blobs")
     selection.add_argument("--base", help="Compare a commit/ref with HEAD")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    # JSON is a UTF-8 protocol, including redirected Windows console output.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    args = build_parser().parse_args(argv)
     root = args.root.resolve()
     exit_code = 0
     try:
