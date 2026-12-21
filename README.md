@@ -1,5 +1,7 @@
 # general-game-development-rag
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 面向 AI 辅助开发的项目内图记忆系统，基于 uv + Python 3.12 + SQLite。
 支持游戏项目，也可用于其他代码仓库。
 
@@ -144,7 +146,7 @@ uv build
 
 ## 许可
 
-本仓库为 MITNC-1.0，见 [LICENSE](LICENSE)。
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 许可协议（详见 [the-shop/mitnc](https://github.com/the-shop/mitnc)）。
 
 许可只覆盖本仓库的代码。分发到目标项目时，声明仅随安装器写入的两处副本走——
 `ForAI/rag/`（运行时）与 `.agents/skills/project-code-memory/`（项目级 skill）。
