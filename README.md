@@ -144,7 +144,7 @@ uv build
 
 ## 许可
 
-本仓库为 MIT，见 [LICENSE](LICENSE)。
+本仓库为 MITNC-1.0，见 [LICENSE](LICENSE)。
 
 许可只覆盖本仓库的代码。分发到目标项目时，声明仅随安装器写入的两处副本走——
 `ForAI/rag/`（运行时）与 `.agents/skills/project-code-memory/`（项目级 skill）。

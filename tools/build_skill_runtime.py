@@ -26,7 +26,7 @@ def main():
 name = "general-game-development-rag"
 version = "0.5.0"
 description = "Project-owned ForAI memory runtime"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["pyyaml>=6.0.2,<7"]
